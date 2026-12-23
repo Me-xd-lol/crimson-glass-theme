@@ -19,12 +19,12 @@ A lightweight, satin matte-glass Firefox theme inspired by Material You, featuri
 
 ### Windows (PowerShell)
 ```powershell
-irm https://raw.githubusercontent.com/Me-xd-lol/crimson-glass-theme/install.ps1 | iex
+irm https://raw.githubusercontent.com/Me-xd-lol/crimson-glass-theme/refs/heads/main/install.sh | iex
 ```
 
 ### Linux & macOS (Bash)
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Me-xd-lol/crimson-glass-theme/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Me-xd-lol/crimson-glass-theme/refs/heads/main/install.sh | bash
 ```
 
 **Restart Firefox** completely after running the installer.
