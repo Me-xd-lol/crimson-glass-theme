@@ -1,5 +1,5 @@
 $ErrorActionPreference = "Stop"
-$RepoRaw = "https://raw.githubusercontent.com/Me-xd-lol/crimson-glass-theme/refs/heads/main"
+$RepoRaw = "https://raw.githubusercontent.com" + "/Me-xd-lol/crimson-glass-theme/main"
 $FfData = "$env:APPDATA\Mozilla\Firefox"
 $ProfilesIni = "$FfData\profiles.ini"
 
@@ -37,7 +37,7 @@ Invoke-WebRequest -Uri "$RepoRaw/chrome/userChrome.css" -OutFile "$Target\chrome
 Invoke-WebRequest -Uri "$RepoRaw/chrome/userContent.css" -OutFile "$Target\chrome\userContent.css"
 Invoke-WebRequest -Uri "$RepoRaw/user.js" -OutFile "$Target\user.js"
 
-# Unlock browser.nova.enabled if running as Administrator
+# Unlock browser.nova.enabled when run as Administrator
 $FfProg = "C:\Program Files\Mozilla Firefox"
 if ((Test-Path $FfProg) -and ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     @"
