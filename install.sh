@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-REPO_RAW="https://raw.githubusercontent.com/Me-xd-lol/crimson-glass-theme"
+REPO_RAW="https://raw.githubusercontent.com/Me-xd-lol/crimson-glass-theme/refs/heads/main"
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
   FF_DIR="$HOME/Library/Application Support/Firefox"
