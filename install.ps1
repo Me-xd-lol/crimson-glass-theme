@@ -1,5 +1,5 @@
 $ErrorActionPreference = "Stop"
-$RepoRaw = "https://raw.githubusercontent.com/Me-xd-lol/crimson-glass-theme"
+$RepoRaw = "https://raw.githubusercontent.com/Me-xd-lol/crimson-glass-theme/refs/heads/main"
 $FfData = "$env:APPDATA\Mozilla\Firefox"
 $ProfilesIni = "$FfData\profiles.ini"
 
