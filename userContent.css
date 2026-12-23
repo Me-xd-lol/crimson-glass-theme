@@ -1,0 +1,235 @@
+/* === EASY COLOR CONTROLS === */
+:root, body, content-search-handoff-ui {
+  --theme-bg: #19181a;
+  --theme-surface: #232124;
+  --theme-surface-hover: #2d2a2e;
+  --theme-accent: #ED2939;
+  --theme-accent-light: #ff4757;
+  --theme-accent-rgb: 237, 41, 57;
+}
+
+/* === 1. NEW TAB & HOME PAGE === */
+@-moz-document url("about:newtab"), url("about:home") {
+  :root, body, content-search-handoff-ui {
+    --color-accent-primary: var(--theme-accent) !important;
+    --color-accent-primary-hover: var(--theme-accent-light) !important;
+    --brand-color-accent: var(--theme-accent) !important;
+    --focus-outline: none !important;
+    --focus-outline-color: transparent !important;
+    --newtab-focus-outline: transparent !important;
+    --newtab-focus-shadow: none !important;
+    --border-color-interactive: transparent !important;
+
+    --newtab-background-color: var(--theme-bg) !important;
+    --newtab-background-color-secondary: rgba(35, 33, 36, 0.82) !important;
+    --newtab-element-hover-color: rgba(45, 42, 46, 0.88) !important;
+    --newtab-element-active-color: rgba(54, 50, 55, 0.94) !important;
+    --newtab-border-color: rgba(255, 255, 255, 0.08) !important;
+    --newtab-text-primary-color: #ecebef !important;
+    --newtab-text-secondary-color: #a39fa6 !important;
+
+    /* Shadow DOM matte-glass tokens for the centered search bar */
+    --background-color-box: rgba(35, 33, 36, 0.82) !important;
+    --button-background-color: rgba(35, 33, 36, 0.82) !important;
+    --button-background-color-hover: rgba(45, 42, 46, 0.9) !important;
+    --border-color-default: transparent !important;
+    --border-radius-small: 8px !important;
+    --border-radius-medium: 8px !important;
+    --border-radius-large: 8px !important;
+    --border-radius-xlarge: 8px !important;
+    --border-radius-circle: 8px !important;
+    --content-search-handoff-ui-border-radius: 8px !important;
+    --button-border-radius: 8px !important;
+    font-family: "Inter", "Segoe UI", sans-serif !important;
+  }
+
+  @keyframes matteFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  content-search-handoff-ui {
+    position: relative !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    background: transparent !important;
+    backdrop-filter: blur(8px) saturate(110%) !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32) !important;
+    animation: matteFadeIn 0.35s ease both !important;
+    transition: transform 0.28s cubic-bezier(0.2, 0, 0, 1),
+                box-shadow 0.28s cubic-bezier(0.2, 0, 0, 1) !important;
+  }
+
+  content-search-handoff-ui::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 4px !important;
+    background: var(--theme-accent) !important;
+    pointer-events: none !important;
+    z-index: 10 !important;
+    transition: background-color 0.2s ease !important;
+  }
+
+  content-search-handoff-ui:hover {
+    transform: translateY(-2px) scale(1.008) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42),
+                0 0 18px rgba(var(--theme-accent-rgb), 0.24) !important;
+  }
+
+  content-search-handoff-ui:hover::after {
+    background: var(--theme-accent-light) !important;
+  }
+
+  content-search-handoff-ui:active {
+    transform: translateY(0px) scale(0.992) !important;
+  }
+
+  .top-site-outer .tile,
+  .top-site-outer .top-site-icon,
+  .weatherCard,
+  .card-outer,
+  .personalize-button {
+    border-radius: 8px !important;
+    background: linear-gradient(
+      145deg,
+      rgba(45, 42, 46, 0.78) 0%,
+      rgba(31, 29, 32, 0.86) 100%
+    ) !important;
+    backdrop-filter: blur(8px) saturate(110%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #ecebef !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    animation: matteFadeIn 0.4s ease both !important;
+    transition: background 0.24s ease,
+                border-color 0.22s ease,
+                transform 0.28s cubic-bezier(0.2, 0, 0, 1),
+                box-shadow 0.28s cubic-bezier(0.2, 0, 0, 1) !important;
+  }
+
+  .top-site-outer:hover .tile,
+  .weatherCard:hover,
+  .card-outer:hover,
+  .personalize-button:hover {
+    transform: translateY(-3px) scale(1.015) !important;
+    background: linear-gradient(
+      145deg,
+      rgba(55, 51, 56, 0.84) 0%,
+      rgba(38, 36, 40, 0.9) 100%
+    ) !important;
+    border-color: rgba(var(--theme-accent-rgb), 0.55) !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4),
+                0 0 16px rgba(var(--theme-accent-rgb), 0.2) !important;
+  }
+
+  .top-site-outer:active .tile,
+  .personalize-button:active {
+    transform: translateY(0px) scale(0.97) !important;
+  }
+}
+
+/* === 2. SYSTEM UI PAGES (Settings, Add-ons, Config) === */
+@-moz-document url-prefix("about:preferences"), url-prefix("about:addons"), url-prefix("about:config") {
+  :root, body {
+    --color-accent-primary: var(--theme-accent) !important;
+    --color-accent-primary-hover: var(--theme-accent-light) !important;
+    --color-accent-primary-active: #c81e2c !important;
+    --in-content-accent-color: var(--theme-accent) !important;
+    --in-content-accent-color-active: var(--theme-accent-light) !important;
+    --in-content-category-text-selected: var(--theme-accent-light) !important;
+    --in-content-category-border-focus: var(--theme-accent) !important;
+    --in-content-page-background: var(--theme-bg) !important;
+    --in-content-box-background: var(--theme-surface) !important;
+    --in-content-box-background-hover: var(--theme-surface-hover) !important;
+    --in-content-button-background: var(--theme-surface) !important;
+    --in-content-button-background-hover: var(--theme-surface-hover) !important;
+    --in-content-primary-button-background: var(--theme-accent) !important;
+    --in-content-primary-button-background-hover: var(--theme-accent-light) !important;
+    --in-content-primary-button-text-color: #ffffff !important;
+    --in-content-border-color: rgba(255, 255, 255, 0.08) !important;
+    --focus-outline-color: var(--theme-accent) !important;
+    --border-radius-small: 8px !important;
+    --border-radius-medium: 8px !important;
+    --border-radius-large: 8px !important;
+    accent-color: var(--theme-accent) !important;
+    font-family: "Inter", "Segoe UI", sans-serif !important;
+  }
+
+  @keyframes settingsSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .main-content,
+  .card,
+  groupbox {
+    animation: settingsSlideIn 0.28s cubic-bezier(0.2, 0, 0, 1) both !important;
+  }
+
+  #categories > .category {
+    border-radius: 8px !important;
+    border-inline-start: 4px solid transparent !important;
+    transition: background-color 0.18s ease,
+                border-color 0.18s ease,
+                transform 0.2s cubic-bezier(0.2, 0, 0, 1) !important;
+  }
+
+  #categories > .category:hover {
+    background-color: var(--theme-surface) !important;
+    border-inline-start-color: rgba(var(--theme-accent-rgb), 0.45) !important;
+    transform: translateX(3px) !important;
+  }
+
+  #categories > .category[selected] {
+    background-color: rgba(var(--theme-accent-rgb), 0.14) !important;
+    border-inline-start: 4px solid var(--theme-accent) !important;
+    color: var(--theme-accent-light) !important;
+  }
+
+  #categories > .category[selected] .category-name,
+  #categories > .category[selected] .category-icon {
+    color: var(--theme-accent-light) !important;
+    fill: var(--theme-accent-light) !important;
+  }
+
+  a,
+  .text-link {
+    color: var(--theme-accent-light) !important;
+  }
+
+  button,
+  menulist,
+  input[type="text"],
+  input[type="search"],
+  .card,
+  addon-card {
+    border-radius: 8px !important;
+    transition: background-color 0.18s ease,
+                border-color 0.18s ease,
+                transform 0.2s cubic-bezier(0.2, 0, 0, 1),
+                box-shadow 0.2s ease !important;
+  }
+
+  button:hover,
+  menulist:hover,
+  addon-card:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  }
+
+  button:active {
+    transform: scale(0.97) !important;
+  }
+}
