@@ -19,12 +19,12 @@ A lightweight, satin matte-glass Firefox theme inspired by Material You, featuri
 
 ### Windows (PowerShell)
 ```powershell
-irm https://githubusercontent.com | iex
+irm https://raw.githubusercontent.com/Me-xd-lol/my-firefox-rice/install.ps1 | iex
 ```
 
 ### Linux & macOS (Bash)
 ```bash
-curl -fsSL https://githubusercontent.com | bash
+curl -fsSL https://raw.githubusercontent.com/Me-xd-lol/my-firefox-rice/install.sh | bash
 ```
 
 **Restart Firefox** completely after running the installer.
