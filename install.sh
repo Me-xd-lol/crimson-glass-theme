@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-REPO_RAW="https://githubusercontent.com"
+REPO_RAW="https://raw.githubusercontent.com/my-firefox-rice"
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
   FF_DIR="$HOME/Library/Application Support/Firefox"
