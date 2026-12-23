@@ -1,0 +1,269 @@
+/* === EASY COLOR CONTROLS === */
+:root {
+  --theme-bg: #19181a;
+  --theme-surface: #232124;
+  --theme-surface-hover: #2d2a2e;
+  --theme-accent: #ED2939;
+  --theme-accent-light: #ff4757;
+  --theme-accent-rgb: 237, 41, 57;
+
+  --color-accent-primary: var(--theme-accent) !important;
+  --color-accent-primary-hover: var(--theme-accent-light) !important;
+  --toolbarbutton-hover-background: rgba(var(--theme-accent-rgb), 0.16) !important;
+  --toolbarbutton-active-background: rgba(var(--theme-accent-rgb), 0.24) !important;
+
+  --tab-border-radius: 8px !important;
+  --toolbarbutton-border-radius: 8px !important;
+  --arrowpanel-border-radius: 8px !important;
+  --urlbar-border-radius: 8px !important;
+  --urlbar-inner-border-radius: 8px !important;
+  --urlbarview-border-radius: 8px !important;
+  --border-radius-small: 8px !important;
+  --border-radius-medium: 8px !important;
+  --border-radius-large: 8px !important;
+  --border-radius-circle: 8px !important;
+  --lwt-toolbar-field: var(--theme-bg) !important;
+  --lwt-toolbar-field-focus: var(--theme-surface-hover) !important;
+  --toolbar-field-background-color: var(--theme-bg) !important;
+  --toolbar-field-focus-background-color: var(--theme-surface-hover) !important;
+  --toolbar-color: #ecebef !important;
+  --lwt-text-color: #ecebef !important;
+  --focus-outline-color: transparent !important;
+  font-family: "Inter", "Segoe UI", sans-serif !important;
+}
+
+@keyframes panelGlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tabSwitchPop {
+  0% {
+    transform: scale(0.97);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 1. Warm carbon-obsidian hierarchy */
+#navigator-toolbox {
+  background: var(--theme-bg) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+#TabsToolbar {
+  background: var(--theme-bg) !important;
+}
+
+#nav-bar,
+#PersonalToolbar {
+  background: linear-gradient(180deg, #262428 0%, var(--theme-surface) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+#urlbar,
+#urlbar-input-container {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Remove unused UI clutter */
+#firefox-view-button,
+#alltabs-button,
+#urlbar .search-one-offs,
+#pageActionButton,
+.tab-context-line {
+  display: none !important;
+}
+
+/* 2. Top search bar & choosing window */
+#urlbar,
+#urlbar-background,
+.urlbar-background,
+#urlbar-input-container,
+#searchbar,
+#identity-box,
+#tracking-protection-icon-box,
+.urlbarView-row-inner {
+  border-radius: 8px !important;
+}
+
+#urlbar-background,
+.urlbar-background,
+#urlbar-input-container {
+  transition: transform 0.24s cubic-bezier(0.2, 0, 0, 1),
+              background 0.22s ease,
+              border-color 0.22s ease,
+              box-shadow 0.26s cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+#urlbar-background,
+.urlbar-background {
+  background: linear-gradient(145deg, #211f23 0%, var(--theme-bg) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+#urlbar:hover > #urlbar-background,
+#urlbar:hover > .urlbar-background,
+#urlbar:hover > #urlbar-input-container {
+  transform: translateY(-1px) !important;
+}
+
+#urlbar:hover > #urlbar-background,
+#urlbar:hover > .urlbar-background {
+  background: linear-gradient(145deg, #29272b 0%, #201e22 100%) !important;
+  border-color: rgba(var(--theme-accent-rgb), 0.45) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background,
+#urlbar[focused="true"] > .urlbar-background,
+#urlbar[open] > #urlbar-background,
+#urlbar[open] > .urlbar-background {
+  background: linear-gradient(160deg, #322f34 0%, #262428 100%) !important;
+  border: 1px solid rgba(var(--theme-accent-rgb), 0.45) !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52),
+              0 0 16px rgba(var(--theme-accent-rgb), 0.18) !important;
+}
+
+.urlbarView {
+  animation: panelGlideIn 0.2s cubic-bezier(0.2, 0, 0, 1) both !important;
+}
+
+.urlbarView-body-outer,
+.urlbarView-body-inner {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.urlbarView-row-inner {
+  transition: background-color 0.16s ease,
+              transform 0.18s cubic-bezier(0.2, 0, 0, 1),
+              color 0.16s ease !important;
+}
+
+.urlbarView-row[selected] > .urlbarView-row-inner,
+.urlbarView-row:hover > .urlbarView-row-inner {
+  background: rgba(var(--theme-accent-rgb), 0.3) !important;
+  color: #ffffff !important;
+  transform: translateX(2px) !important;
+}
+
+/* 3. Tabs & + Button */
+.tabbrowser-tab,
+.tabbrowser-tab:focus,
+.tabbrowser-tab:focus-visible,
+.tab-stack,
+.tab-background,
+.tab-background:focus,
+.tab-background:focus-visible {
+  outline: none !important;
+  outline-width: 0 !important;
+  outline-offset: 0 !important;
+}
+
+.tabbrowser-tab:not([pinned]) {
+  transition: min-width 0.26s cubic-bezier(0.2, 0, 0, 1),
+              max-width 0.26s cubic-bezier(0.2, 0, 0, 1),
+              opacity 0.2s ease,
+              transform 0.26s cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+.tabbrowser-tab:not([fadein]):not([pinned]) {
+  opacity: 0 !important;
+  transform: translateY(6px) scale(0.92) !important;
+}
+
+.tab-stack {
+  transition: transform 0.18s cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+.tabbrowser-tab:active .tab-stack {
+  transform: scale(0.95) translateY(1px) !important;
+}
+
+.tab-background,
+.toolbarbutton-1 {
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  transition: background 0.2s ease,
+              border-color 0.2s ease,
+              transform 0.2s cubic-bezier(0.2, 0, 0, 1),
+              box-shadow 0.22s ease !important;
+}
+
+.tabbrowser-tab:hover .tab-background:not([selected]) {
+  background: rgba(45, 42, 46, 0.78) !important;
+  box-shadow: inset 2px 0 0 rgba(var(--theme-accent-rgb), 0.5) !important;
+  transform: translateY(-1px) !important;
+}
+
+.tab-background[selected] {
+  background: linear-gradient(145deg, #2e2b30 0%, var(--theme-surface) 100%) !important;
+  border: none !important;
+  box-shadow: inset 4px 0 0 var(--theme-accent),
+              0 3px 10px rgba(0, 0, 0, 0.28) !important;
+  animation: tabSwitchPop 0.22s cubic-bezier(0.2, 0, 0, 1) both !important;
+}
+
+.toolbarbutton-1 {
+  background: transparent !important;
+}
+
+.toolbarbutton-1:hover {
+  background: transparent !important;
+  transform: translateY(-1px) !important;
+}
+
+.toolbarbutton-1:active {
+  transform: scale(0.94) !important;
+}
+
+.toolbarbutton-1 > .toolbarbutton-icon,
+.toolbarbutton-1 > .toolbarbutton-badge-stack {
+  border-radius: 8px !important;
+  transition: background-color 0.18s ease !important;
+}
+
+/* 4. Animated System Popups, Context Menus & App Menu */
+menupopup,
+panel,
+.menupopup-arrowscrollbox {
+  --panel-border-radius: 8px !important;
+  border-radius: 8px !important;
+  background: linear-gradient(160deg, #2d2a2f 0%, var(--theme-surface) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #ecebef !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48) !important;
+}
+
+menupopup[showing="true"],
+panel[panelopen="true"] {
+  animation: panelGlideIn 0.18s cubic-bezier(0.2, 0, 0, 1) both !important;
+}
+
+menuitem,
+menu,
+.subviewbutton {
+  border-radius: 6px !important;
+  transition: background-color 0.15s ease,
+              transform 0.16s cubic-bezier(0.2, 0, 0, 1),
+              color 0.15s ease !important;
+}
+
+menuitem[_moz-menuactive="true"],
+menu[_moz-menuactive="true"],
+.subviewbutton:hover {
+  background-color: rgba(var(--theme-accent-rgb), 0.22) !important;
+  transform: translateX(2px) !important;
+}
