@@ -1,5 +1,5 @@
 $ErrorActionPreference = "Stop"
-$RepoRaw = "https://githubusercontent.com"
+$RepoRaw = "https://raw.githubusercontent.com/my-firefox-rice"
 $FfData = "$env:APPDATA\Mozilla\Firefox"
 $ProfilesIni = "$FfData\profiles.ini"
 
